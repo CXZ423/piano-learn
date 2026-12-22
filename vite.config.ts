@@ -42,6 +42,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: 'index.html',
+        // Keep every precache URL relative to the service worker file,
+        // so a project site such as /piano-learn/ does not request the domain root.
+        dontCacheBustURLsMatching: /^assets\//,
       },
     }),
   ],

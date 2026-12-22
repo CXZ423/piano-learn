@@ -2,6 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // GitHub Pages project sites need a trailing slash so relative assets stay under /<repo>/.
+      (function () {
+        var path = location.pathname
+        if (!path.endsWith('/') && !/\.[a-zA-Z0-9]+$/.test(path)) {
+          location.replace(path + '/' + location.search + location.hash)
+        }
+      })()
+    </script>
     <link rel="icon" type="image/png" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
@@ -14,6 +23,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

@@ -16,6 +16,12 @@ npm run build
 npm run preview
 ```
 
+## GitHub Pages
+
+仓库 Settings → Pages 的 Source 选 GitHub Actions。推送到 `main` 后，`.github/workflows/deploy.yml` 会构建并发布。
+
+项目页地址形如 `https://<user>.github.io/<repo>/`。构建使用相对路径，因此同一份 `dist/` 也可以放在域名根路径。
+
 检查：
 
 ```bash
